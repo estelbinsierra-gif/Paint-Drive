@@ -1,0 +1,8 @@
+SONIDOS PAINT DRIVE (generados por codigo, sin copyright)
+Cada sonido esta en .mp3 y .ogg: usa solo UNO de los dos formatos (mp3 va en todos los navegadores).
+Copialos a: src/assets/audio/
+
+MENU:      ui_click  ui_hover  ui_select  ui_back  ui_swap(cambio coche/color)  music_menu(loop)
+PARTIDA:   countdown_beep(3,2,1)  countdown_go(YA)  music_game(loop)  engine_loop(loop, subir pitch con velocidad)
+           crash_wall  crash_car  powerup_pickup  powerup_big  powerup_speed  powerup_splash  time_up  win  lose
+COOP (1J): color_pick(pisar casilla)  lock_complete(candado)  paint_tick(pintar, opcional)

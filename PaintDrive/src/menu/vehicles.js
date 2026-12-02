@@ -25,8 +25,8 @@ export const COLORS = [
  */
 export const VEHICLES = [
   { id: 'sport',   name: 'DEPORTIVO',  glb: 'sport.glb',   glbRotationY: 0, paint: 'auto',             build: buildSport },
-  { id: 'formula', name: 'FÓRMULA 1',  glb: 'formula.glb', glbRotationY: 0, paint: 'auto',             build: buildFormula },
-  { id: 'tractor', name: 'TRACTOR',    glb: 'tractor.glb', glbRotationY: 0, paint: ['13'], build: buildTractor },
+  { id: 'formula', name: 'FÓRMULA 1',  glb: 'formula.glb', glbRotationY: 0, paint: ['=material'], build: buildFormula },
+  { id: 'tractor', name: 'TRACTOR',    glb: 'tractor.glb', glbRotationY: 0, paint: ['=material'], build: buildTractor },
 ];
 
 // No da error si todavía no hay ningún .glb en src/assets/
@@ -139,9 +139,11 @@ function findPaintMaterials(root, def) {
   }
 
   if (rule !== 'auto') {
-    const wanted = [].concat(rule).map((n) => String(n).trim().toLowerCase());
+       const wanted = [].concat(rule).map((n) => String(n).trim().toLowerCase());
+    const exactOnly = wanted.filter((w) => w.startsWith('='));   // "=material" -> solo ese nombre exacto
     const found = all.filter((m) => {
       const name = (m.name || '').trim().toLowerCase();
+      if (exactOnly.length) return exactOnly.some((w) => w.slice(1) === name);
       if (wanted.includes(name)) return true;              // exacto
       // Sufijo tipo "material.013", "22.001", "29 - default", "13_cuerpo"
       return wanted.some((w) => {
