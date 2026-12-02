@@ -19,14 +19,15 @@ export const COLORS = [
  *  - glbRotationY: ajuste extra si el modelo sale mirando hacia atrás (Math.PI)
  *  - paint: 'auto' | 'first' | nombre(s) exacto(s) del material a pintar
  *  - build: constructor del modelo provisional
- *
- * NOTA TRACTOR: en Blender la carrocería son los materiales "13", "22" y "29".
- * Se pintan explícitamente esos tres materiales (no por heurística).
  */
 export const VEHICLES = [
   { id: 'sport',   name: 'DEPORTIVO',  glb: 'sport.glb',   glbRotationY: 0, paint: 'auto',             build: buildSport },
-  { id: 'formula', name: 'FÓRMULA 1',  glb: 'formula.glb', glbRotationY: 0, paint: ['=material'], build: buildFormula },
-  { id: 'tractor', name: 'TRACTOR',    glb: 'tractor.glb', glbRotationY: 0, paint: ['=material'], build: buildTractor },
+  
+  // El F1 se queda como estaba (funcionaba bien)
+  { id: 'formula', name: 'FÓRMULA 1',  glb: 'formula.glb', glbRotationY: 0, paint: ['=material'],      build: buildFormula },
+  
+  // 👇 EL TRACTOR CON LOS MATERIALES CORRECTOS DE BLENDER
+  { id: 'tractor', name: 'TRACTOR',    glb: 'tractor.glb', glbRotationY: 0, paint: ['013', '029', '032'], build: buildTractor },
 ];
 
 // No da error si todavía no hay ningún .glb en src/assets/
@@ -139,8 +140,8 @@ function findPaintMaterials(root, def) {
   }
 
   if (rule !== 'auto') {
-       const wanted = [].concat(rule).map((n) => String(n).trim().toLowerCase());
-    const exactOnly = wanted.filter((w) => w.startsWith('='));   // "=material" -> solo ese nombre exacto
+    const wanted = [].concat(rule).map((n) => String(n).trim().toLowerCase());
+    const exactOnly = wanted.filter((w) => w.startsWith('='));
     const found = all.filter((m) => {
       const name = (m.name || '').trim().toLowerCase();
       if (exactOnly.length) return exactOnly.some((w) => w.slice(1) === name);
