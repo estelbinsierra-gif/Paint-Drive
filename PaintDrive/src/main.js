@@ -1,5 +1,9 @@
+import { audio } from './audio/AudioManager.js';
+audio.music('music_menu');
+
 import './style.css';
 import { initMainMenu } from './menu/MainMenu.js';
+
 
 let playing = false;
 

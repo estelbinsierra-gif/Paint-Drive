@@ -11,6 +11,7 @@ import { Particles } from './Effects.js';
 import { Hud } from './Hud.js';
 import { Keyboard, readPad } from './input.js';
 import { PixelArena } from './PixelArena.js';
+import { audio } from '../audio/AudioManager.js';
 
 const rand = (a, b) => a + Math.random() * (b - a);
 
@@ -258,11 +259,14 @@ export class Game {
     this.cd = GAME.countdown;
     this.cdShown = null;
     this.hintTimer = 8;
+    audio.music('music_game');
+    audio.engineStart();
   }
 
   togglePause() {
     if (this.state === 'playing') {
       this.state = 'paused';
+      audio.pauseGame();
       this.hud.showModal({
         title: 'PAUSA',
         buttons: [
@@ -273,6 +277,7 @@ export class Game {
     } else if (this.state === 'paused') {
       this.hud.closeModal();
       this.state = 'playing';
+      audio.resumeGame();
       this.last = performance.now();
     }
   }
@@ -295,10 +300,12 @@ export class Game {
       if (n > 0 && n !== this.cdShown) {
         this.cdShown = n;
         this.hud.showCount(String(n));
+        audio.play('countdown_beep');
       }
       if (this.cd <= 0) {
         this.state = 'playing';
         this.hud.showCount('¡YA!');
+        audio.play('countdown_go');
         setTimeout(() => !this.disposed && this.hud.clearCount(), 900);
       }
     } else if (this.state === 'playing') {
@@ -372,9 +379,12 @@ export class Game {
         const p = this.arena.palette[k];
         this.applyArenaColor();
         this.particles.burst(this.cars[0].x, 0.8, this.cars[0].z, { count: 30, colors: [p.hex, '#ffffff'], speed: 5, life: 0.7, size: 0.3, up: 5 });
+        audio.play('color_pick');
         this.hud.flash(`COLOR · ${p.name}`, p.hex);
       });
     }
+
+    audio.engine(Math.max(...this.cars.map((c) => Math.abs(c.speed))) / CAR.maxSpeed);
 
     this.refreshHud();
 
@@ -443,6 +453,7 @@ export class Game {
       }
     }
     if (hit) {
+      audio.play('crash_car', { cooldown: 0.25 });
       a.collideWalls(this.nav); // que el empujón no meta a nadie dentro de un muro
       b.collideWalls(this.nav);
     }
@@ -474,6 +485,9 @@ export class Game {
   onPowerUp(car, type, x, z) {
     const info = POWERUP_INFO[type];
     const mine = this.colors[car.id];
+    audio.play(type === 'splash' ? 'powerup_splash' : 'powerup_pickup');
+    if (type === 'big') audio.play('powerup_big');
+    if (type === 'speed') audio.play('powerup_speed');
     if (type === 'splash') {
       this.paint.splash(car.x, car.z, POWERUPS.splash.radius, car.id);
       this.particles.burst(car.x, 0.6, car.z, {
@@ -506,6 +520,8 @@ export class Game {
   /* ------------------------------------------------------------------ */
   finishVersus() {
     this.state = 'finished';
+    audio.engineStop();
+    audio.play('win');
     this.timeLeft = 0;
     this.refreshHud();
     const f1 = this.paint.fraction(1);
@@ -532,6 +548,8 @@ export class Game {
 
   finishCoop(completed) {
     this.state = 'finished';
+    audio.engineStop();
+    audio.play(completed ? 'win' : 'time_up');
     this.refreshHud();
     const total = this.arena.totalCells;
     const done = this.arena.correct;
@@ -565,6 +583,7 @@ export class Game {
   dispose() {
     if (this.disposed) return;
     this.disposed = true;
+    audio.stopGame();
     this.renderer?.setAnimationLoop(null);
     window.removeEventListener('keydown', this._onKey);
     window.removeEventListener('resize', this._onResize);
