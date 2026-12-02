@@ -1,6 +1,5 @@
 /**
- * Ajustes del juego. Aquí se cambia casi todo lo que se quiera "afinar":
- * duración, velocidad del coche, tamaño del pincel, potenciadores, cámara...
+ * Ajustes del juego.
  */
 
 /* ---------------- Modos ---------------- */
@@ -30,14 +29,14 @@ export const MAP = {
 
 /* ---------------- Coche ---------------- */
 export const CAR = {
-  length: 2.8,        // Coche más pequeño
+  length: 2.8,        
   maxSpeed: 15,
   reverseSpeed: 6,
   accel: 20,
   brake: 34,
   drag: 5,
   steerRate: 2.6,
-  brushRadius: 0.7,   // Pincel más fino
+  brushRadius: 0.7,   
   bodyRadius: 0.42,
   wallRadius: 0.36,
   wallOffset: 0.24,
@@ -134,7 +133,7 @@ export const CHARACTERS = [
       { name: 'Azul Claro', hex: '#5dade2' }, 
       { name: 'Azul Oscuro', hex: '#1f3a93' },
       { name: 'Negro', hex: '#1a1a1a' },      
-      { name: 'Verde', hex: '#00ff00' },      // Verde puro para que el código lo detecte a la primera
+      { name: 'Verde', hex: '#00ff00' },      
     ]
   },
   {
@@ -146,6 +145,19 @@ export const CHARACTERS = [
       { name: 'Azul', hex: '#1f5bff' },
       { name: 'Negro', hex: '#1a1a1a' },
       { name: 'Gris', hex: '#888888' },
+    ]
+  },
+  {
+    // AÑADIDO: Bob Esponja
+    id: 'bob',
+    name: 'Bob Esponja',
+    file: 'Bob.png', // Importante: Asegúrate de que tu archivo se llama bob.png (todo minúsculas)
+    palette: [
+      { name: 'Amarillo', hex: '#ffc400' }, // Piel (esponja)
+      { name: 'Negro', hex: '#1a1a1a' },    // Contornos, ojos y boca
+      { name: 'Marrón', hex: '#8b4513' },   // Pantalón
+      { name: 'Azul', hex: '#00bfff' },     // Iris de los ojos
+      { name: 'Rojo', hex: '#e52222' },     // Corbata
     ]
   }
 ];
