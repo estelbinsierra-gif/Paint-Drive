@@ -384,7 +384,7 @@ export class Game {
       });
     }
 
-    audio.engine(Math.max(...this.cars.map((c) => Math.abs(c.speed))) / CAR.maxSpeed);
+    audio.engine(Math.max(...this.cars.map((c) => Math.abs(c.speed) / c.topSpeed)));
 
     this.refreshHud();
 
@@ -409,8 +409,8 @@ export class Game {
     };
     const ra = CAR.length * 0.2 * a.size;
     const rb = CAR.length * 0.2 * b.size;
-    const ma = a.size * a.size;
-    const mb = b.size * b.size;
+    const ma = a.size * a.size * a.mass;
+    const mb = b.size * b.size * b.mass;
 
     let hit = false;
     for (let pass = 0; pass < 3; pass++) {

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createVehicle } from '../menu/vehicles.js';
-import { CAR, POWERUPS, VEHICLE_FORWARD_FIX } from './config.js';
+import { CAR, CAR_TYPES, POWERUPS, VEHICLE_FORWARD_FIX } from './config.js';
+import { audio } from '../audio/AudioManager.js';
 
 /**
  * Coche jugable: modelo 3D + física arcade sencilla.
@@ -12,6 +13,10 @@ export class Car {
     this.id = id;
     this.vehicleId = vehicleId;
     this.color = color;
+    // particularidad del coche (velocidad, giro, masa)
+    this.type = { speed: 1, accel: 1, steer: 1, mass: 1, ...(CAR_TYPES[vehicleId] ?? {}) };
+    this.mass = this.type.mass;
+    this.topSpeed = CAR.maxSpeed * this.type.speed; // velocidad máxima sin turbo
 
     this.x = 0;
     this.z = 0;
@@ -108,8 +113,8 @@ export class Car {
     this.size += (sizeTarget - this.size) * Math.min(1, dt * 6);
 
     const boost = this.boosting;
-    const maxSpeed = CAR.maxSpeed * (boost ? POWERUPS.speed.speedMult : 1);
-    const accel = CAR.accel * (boost ? POWERUPS.speed.accelMult : 1);
+    const maxSpeed = this.topSpeed * (boost ? POWERUPS.speed.speedMult : 1);
+    const accel = CAR.accel * this.type.accel * (boost ? POWERUPS.speed.accelMult : 1);
 
     // velocidad
     const t = ctrl.throttle;
@@ -133,8 +138,8 @@ export class Car {
 
     // dirección (no gira parado; al ir marcha atrás se invierte; a mucha velocidad gira algo menos)
     const grip = Math.max(-1, Math.min(1, this.speed / 3));
-    const speedFactor = 1 - CAR.steerHighSpeed * Math.min(1, Math.abs(this.speed) / CAR.maxSpeed);
-    this.angle += this.steerCur * CAR.steerRate * speedFactor * grip * dt;
+    const speedFactor = 1 - CAR.steerHighSpeed * Math.min(1, Math.abs(this.speed) / this.topSpeed);
+    this.angle += this.steerCur * CAR.steerRate * this.type.steer * speedFactor * grip * dt;
 
     // avance (+ empuje residual de choques, que se apaga solo)
     this.x += (Math.cos(this.angle) * this.speed + this.kx) * dt;
@@ -146,7 +151,7 @@ export class Car {
     this._collide(nav);
 
     // balanceo visual
-    const rollTarget = -this.steerCur * Math.min(1, Math.abs(this.speed) / CAR.maxSpeed) * 0.12 * Math.sign(this.speed || 1);
+    const rollTarget = -this.steerCur * Math.min(1, Math.abs(this.speed) / this.topSpeed) * 0.12 * Math.sign(this.speed || 1);
     this.roll += (rollTarget - this.roll) * Math.min(1, dt * 8);
 
     this._sync(nav.heightAt(this.x, this.z));
@@ -185,6 +190,8 @@ export class Car {
           this.z += g.z * push;
           const nf = g.x * fx + g.z * fz; // >0: el morro mira "hacia fuera" de la pared
           if (nf * this.speed < 0) this.speed *= 1 - nf * nf; // quita la parte de velocidad que choca
+          if (nf * this.speed < 0 && Math.abs(this.speed) > 4)
+            audio.play('crash_wall', { vol: Math.min(1, Math.abs(this.speed) / this.topSpeed), cooldown: 0.35 });
           moved = true;
         }
       }

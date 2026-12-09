@@ -159,6 +159,29 @@ export const CHARACTERS = [
       { name: 'Azul', hex: '#00bfff' },     // Iris de los ojos
       { name: 'Rojo', hex: '#e52222' },     // Corbata
     ]
+  },
+    {
+    id: 'venom',
+    name: 'Venom',
+    file: 'Venom.png',
+    palette: [
+      { name: 'Negro', hex: '#1a1a1a' },     // Cuerpo
+      { name: 'Gris', hex: '#888888' },      // Detalles / Dientes
+      { name: 'Rojo', hex: '#e8222e' },      // Lengua
+      { name: 'Rosa', hex: '#ff4fb0' },      // Interiores de la boca / Brillo
+    ]
+  },
+    {
+    id: 'doom',
+    name: 'Doom',
+    file: 'Doom.png',
+    palette: [
+      { name: 'Gris', hex: '#888888' },      // Armadura
+      { name: 'Verde', hex: '#22b04a' },     // Detalles / Casco
+      { name: 'Marrón', hex: '#8b4513' },    // Cuero / Correas
+      { name: 'Negro', hex: '#1a1a1a' },     // Sombreado y contornos
+      { name: 'Amarillo', hex: '#ffc400' },  // Brillo / Ojos / Detalles
+    ]
   }
 ];
 
@@ -186,4 +209,11 @@ export const PIXEL = {
   // ---------------------------
 
   palette: [],
+};
+/* ---------------- Particularidad de cada coche ---------------- */
+// Multiplicadores: 1 = igual que el coche normal
+export const CAR_TYPES = {
+  sport:   { speed: 1.0,  accel: 1.0, steer: 1.35, mass: 1.0 },
+  formula: { speed: 1.25, accel: 1.2, steer: 1.0,  mass: 0.9 },
+  tractor: { speed: 0.9,  accel: 0.9, steer: 0.9,  mass: 25 },
 };
