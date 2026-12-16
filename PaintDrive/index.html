@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Paint Drive — Pinta el mapa y gana</title>
     <meta name="description" content="Paint Drive: un juego de coches en 3D donde la pintura es tu arma. Pinta el mapa y gana." />
+    <link rel="icon" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -216,6 +217,30 @@
         .pw.big { --c: var(--red); }
         .pw.col { --c: var(--purple); }
 
+        /* Tráiler */
+        #trailer {
+            background: linear-gradient(180deg, var(--navy), var(--navy-2));
+        }
+        .trailer-box {
+            max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: clamp(24px, 5vw, 56px); flex-wrap: wrap;
+            padding: 34px clamp(20px, 4vw, 44px); border: 4px solid var(--yellow); border-radius: 6px;
+            background: linear-gradient(160deg, var(--navy-2), var(--navy));
+            clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+            position: relative; z-index: 1;
+        }
+        .qr {
+            display: block; width: 190px; height: 190px; padding: 10px; background: #fff; border-radius: 12px;
+            box-shadow: 0 6px 0 #9aa3c5, 0 12px 30px #0006; transition: transform .2s;
+        }
+        .qr:hover { transform: scale(1.04) rotate(-2deg); }
+        .qr img { display: block; width: 100%; height: 100%; }
+        .trailer-text { max-width: 400px; text-align: left; }
+        .trailer-text h3 { font-family: var(--display); font-weight: 400; font-size: 34px; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 12px; }
+        .trailer-text p { color: var(--muted); line-height: 1.6; font-size: 17px; margin-bottom: 20px; }
+        @media (max-width: 760px) {
+            .trailer-text { text-align: center; }
+        }
+
         /* Cierre */
         .final { text-align: center; background: linear-gradient(180deg, var(--navy), #1b1f5c); padding: 80px 16px 70px; }
         .final h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(36px, 6vw, 64px); transform: skew(-6deg); margin-bottom: 28px; text-shadow: 4px 4px 0 #000; }
@@ -336,6 +361,24 @@
                 <h3>Explosión de colores</h3>
                 <p>Pinta de golpe una gran parte del mapa con tu color.</p>
             </article>
+        </div>
+    </section>
+
+    <!-- TRÁILER -->
+    <section class="block" id="trailer">
+        <div class="head">
+            <h2>Mira el tráiler</h2>
+            <p style="color:var(--muted)">Escanea el código o pulsa el botón.</p>
+        </div>
+        <div class="trailer-box">
+            <a class="qr" href="https://youtu.be/Gr0-_OcY1O8" target="_blank" rel="noopener" aria-label="Abrir el tráiler de Paint Drive en YouTube">
+                <img src="/qr.png" alt="Código QR que lleva al tráiler de Paint Drive en YouTube" width="170" height="170" loading="lazy" />
+            </a>
+            <div class="trailer-text">
+                <h3>Tráiler oficial</h3>
+                <p>Mira en menos de un minuto y medio cómo se pinta el mapa a toda velocidad, en versus y en cooperativo.</p>
+                <a class="ghost" href="https://youtu.be/Gr0-_OcY1O8" target="_blank" rel="noopener">Ver en YouTube</a>
+            </div>
         </div>
     </section>
 
